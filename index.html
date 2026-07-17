@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه آنلاین یوسی پابجی و سرویس‌های VPN</title>
+    <style>
+        :root {
+            --primary-red: #e50914;
+            --dark-red: #b20710;
+            --light-red: #ffebec;
+            --pure-white: #ffffff;
+            --off-white: #f8f9fa;
+            --dark-gray: #212529;
+            --text-muted: #6c757d;
+            --success-green: #28a745;
+            --v2ray-blue: #2563eb;
+            --wireguard-purple: #7c3aed;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--off-white);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--pure-white);
+            border-bottom: 3px solid var(--primary-red);
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-red);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--dark-gray);
+        }
+
+        .nav-links a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: var(--pure-white);
+            padding: 80px 20px;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            position: relative;
+            font-size: 28px;
+            color: var(--dark-gray);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-red);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: var(--pure-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(229, 9, 20, 0.15);
+        }
+
+        .card-header {
+            background-color: var(--light-red);
+            padding: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--dark-red);
+            border-bottom: 2px dashed rgba(229, 9, 20, 0.2);
+        }
+
+        .card.vpn .card-header {
+            background-color: #fff0f0;
+            color: #c00;
+        }
+
+        .card.v2ray .card-header {
+            background-color: #eff6ff;
+            color: var(--v2ray-blue);
+            border-bottom: 2px dashed rgba(37, 99, 235, 0.2);
+        }
+
+        .card.wireguard .card-header {
+            background-color: #f5f3ff;
+            color: var(--wireguard-purple);
+            border-bottom: 2px dashed rgba(124, 58, 237, 0.2);
+        }
+
+        .card-body {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .feature-list li {
+            margin-bottom: 8px;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+        }
+
+        .price span {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .btn-buy {
+            background-color: var(--primary-red);
+            color: var(--pure-white);
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+
+        .btn-buy:hover {
+            background-color: var(--dark-red);
+        }
+
+        .card.v2ray .btn-buy { background-color: var(--v2ray-blue); }
+        .card.v2ray .btn-buy:hover { background-color: #1d4ed8; }
+        
+        .card.wireguard .btn-buy { background-color: var(--wireguard-purple); }
+        .card.wireguard .btn-buy:hover { background-color: #6d28d9; }
+
+        /* استایل ماشین حساب حجم ویتوری */
+        .v2ray-calculator {
+            margin-bottom: 15px;
+        }
+        .v2ray-calculator label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        .v2ray-calculator input {
+            width: 80px;
+            padding: 6px;
+            text-align: center;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--pure-white);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            font-size: 14px;
+            border-top: 5px solid var(--primary-red);
+        }
+
+        footer a {
+            color: #0088cc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-content {
+            background-color: var(--pure-white);
+            padding: 30px;
+            border-radius: 14px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-top: 6px solid var(--primary-red);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 10px;
+            color: var(--primary-red);
+            font-size: 22px;
+        }
+
+        .modal-item-box {
+            background-color: var(--off-white);
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-info-title {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .card-number-container {
+            background: #fff8f8;
+            border: 2px dashed var(--primary-red);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--dark-gray);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            direction: ltr;
+        }
+
+        .btn-copy {
+            background-color: var(--dark-gray);
+            color: var(--pure-white);
+            border: none;
+            padding: 5px 12px;
+            font-size: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-copy:hover { background-color: #000; }
+
+        .instruction-text {
+            font-size: 14px;
+            color: #4a5568;
+            margin: 20px 0;
+            background: #f7fafc;
+            padding: 12px;
+            border-radius: 8px;
+            border-right: 4px solid var(--primary-red);
+            text-align: right;
+        }
+
+        .btn-telegram {
+            background-color: #0088cc;
+            color: var(--pure-white);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            width: 100%;
+            transition: background-color 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 136, 204, 0.2);
+            margin-bottom: 10px;
+        }
+
+        .btn-telegram:hover { background-color: #006699; }
+
+        .btn-close {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 15px; }
+            .hero h1 { font-size: 28px; }
+            .card-number-container { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- هدر -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">شاپ<span>‌رویا</span></a>
+            <nav class="nav-links">
+                <a href="#uc-section">یوسی پابجی</a>
+                <a href="#v2ray-section">کانفیگ V2Ray</a>
+                <a href="#vpn-section">سرویس‌های VPN</a>
+                <a href="https://t.me/Tareqi" target="_blank" style="color: #0088cc;">پشتیبانی تلگرام</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- بخش معرفی -->
+    <section class="hero">
+        <h1>خرید یوسی پابجی و سرویس‌های رفع تحریم و اینترنت</h1>
+        <p>واریز سریع یوسی با قیمت فوق‌العاده و ارائه فیلترشکن‌های گیمینگ و اختصاصی با پینگ عالی!</p>
+    </section>
+
+    <main class="main-container">
+
+        <!-- بخش یوسی پابجی -->
+        <h2 class="section-title" id="uc-section">بسته‌های یوسی (UC) پابجی موبایل</h2>
+        <div class="products-grid">
+            <div class="card">
+                <div class="card-header">۶۰ یوسی</div>
+                <div class="card-body">
+                    <ul class="feature-list">
+                        <li>واریز مستقیم با آیدی عددی</li>
+                        <li>زمان واریز: ۵ الی ۱۵ دقیقه</li>
+                    </ul>
+                    <div class="price">۱۸۵,۰۰۰ <span>تومان</span></div>
+                    <button class="btn-buy" onclick="openOrderModal('بسته ۶۰ یوسی پابجی - ۱۸۵,۰۰۰ تومان')">سفارش فوری</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">۱۲۰ یوسی</div>
+                <div class="card-body">
+                    <ul class="feature-list">
+                        <li>واریز به صورت ۲ بسته ۶۰ تایی</li>
+                        <li>قیمت عالی و اقتصادی</li>
+                    </ul>
+                    <div class="price">۳۷۰,۰۰۰ <span>تومان</span></div>
+                    <button class="btn-buy" onclick="openOrderModal('بسته ۱۲۰ یوسی پابجی - ۳۷۰,۰۰۰ تومان')">سفارش فوری</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">۳۲۵ یوسی</div>
+                <div class="card-body">
+                    <ul class="feature-list">
+                        <li>به همراه بونوس رسمی</li>
+                        <li>مناسب برای الایت پلیرها</li>
+                    </ul>
+                    <div class="price">۹۱۵,۰۰۰ <span>تومان</span></div>
+                    <button class="btn-buy" onclick="openOrderModal('بسته ۳۲۵ یوسی پابجی - ۹۱۵,۰۰۰ تومان')">سفارش فوری</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">۶۶۰ یوسی</div>
+                <div class="card-body">
+                    <ul class="feature-list">
+                        <li>الایت پلاس تضمینی</li>
+                        <li>شارژ سریع اکانت شما</li>
+                    </ul>
+                    <div class="price">۱,۸۵۰,۰۰۰ <span>تومان</span></div>
+                    <button class="btn-buy" onclick="openOrderModal('بسته ۶۶۰ یوسی پابجی - ۱,۸۵۰,۰۰۰ تومان')">سفارش فوری</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">۱۸۰۰ یوسی</div>
+                <div class="card-body">
+                    <ul class="feature-list">
+                        <li>مناسب برای گردونه و باکس</li>
+                        <li>پشتیبانی ویژه خرید</li>
+                    </ul>
+                    <div class="price">۴,۶۰۰,۰۰۰ <span>تومان</span></div>
+                    <button class="btn-buy" onclick="openOrderModal('بسته ۱۸۰۰ یوسی پابجی - ۴,۶۰۰,۰۰۰ تومان')">سفارش فوری</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">۸۱۰۰ یوسی</div>
+                <div class="card-body">
+                    <ul class="feature-list">
+                        <li>بزرگترین بسته مجاز پابجی</li>
+                        <li>بونوس و هدیه حداکثری</li>
+                    </ul>
+                    <div class="price">۱۸,۹۹۹,۰۰۰ <span>تومان</span></div>
+                    <button class="btn-buy" onclick="openOrderModal('بسته ۸۱۰۰ یوسی پابجی - ۱۸,۹۹۹,۰۰۰ تومان')">سفارش فوری</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش فیلتر ویتوری حجمی -->
+        <h2 class="section-title" id="v2ray-section">اکانت‌های حجمی V2Ray (ویتوری)</h2>
+        <div class="products-grid">
+            <div class="card v2ray" style="grid-column: 1 / -1; max-width: 500px; margin: 0 auto;">
+                <div class="card-header">کانفیگ اختصاصی V2Ray</div>
+                <div class="card-body">
+                    <ul class="feature-list">
+                        <li>هر گیگابایت حجم فقط ۵,۰۰۰ تومان</li>
+                        <li>آی‌پی ثابت و سرعت فوق‌العاده بدون قطعی</li>
+                        <li>قابل استفاده در تمامی اپراتورها (همراه اول، ایرانسل و...)</li>
+                    </ul>
+                    
+                    <div class="v2ray-calculator">
+                        <label for="gigabyteInput">حجم دلخواه (به گیگابایت):</label>
+                        <input type="number" id="gigabyteInput" value="10" min="1" oninput="calculateV2rayPrice()">
+                    </div>
+
+                    <div class="price"><span id="v2rayPriceDisplay">۵۰,۰۰۰</span> <span>تومان</span></div>
+                    <button class="btn-buy" onclick="buyV2ray()">خرید کانفیگ ویتوری</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش سرویس‌های VPN (اکسپرس و وایرگارد) -->
+        <h2 class="section-title" id="vpn-section">سرویس‌های وی‌پی‌ان پرمیوم و گیمینگ</h2>
+        <div class="products-grid">
+            <!-- وایرگارد گیمینگ جدید -->
+            <div class="card wireguard">
+                <div class="card-header">وایرگارد (WireGuard) گیمینگ</div>
+                <div class="card-body">
+                    <ul class="feature-list">
+                        <li>حجم: ۳۰ گیگابایت</li>
+                        <li>مدت زمان: ۱ ماهه</li>
+                        <li>پینگ بسیار پایین و پایدار مخصوص پابجی و کالاف</li>
+                    </ul>
+                    <div class="price">۱۹۰,۰۰۰ <span>تومان</span></div>
+                    <button class="btn-buy" onclick="openOrderModal('WireGuard ۳۰ گیگ ۱ماهه گیمینگ - ۱۹۰,۰۰۰ تومان')">خرید اکانت</button>
+                </div>
+            </div>
+
+            <!-- اکسپرس وی پی ان قبلی -->
+            <div class="card vpn">
+                <div class="card-header">ExpressVPN ۱ ماهه (اشتراکی)</div>
+                <div class="card-body">
+                    <ul class="feature-list">
+                        <li>تضمین تا آخرین روز اشتراک</li>
+                        <li>مخصوص یک کاربر (۱ کاربره)</li>
+                        <li>سرعت عالی برای استریم و وبگردی</li>
+                    </ul>
+                    <div class="price">۱۲۰,۰۰۰ <span>تومان</span></div>
+                    <button class="btn-buy" onclick="openOrderModal('ExpressVPN ۱ ماهه اشتراکی - ۱۲۰,۰۰۰ تومان')">خرید اکانت</button>
+                </div>
+            </div>
+            <div class="card vpn">
+                <div class="card-header">ExpressVPN ۳ ماهه (اختصاصی)</div>
+                <div class="card-body">
+                    <ul class="feature-list">
+                        <li>کامل اختصاصی روی ایمیل شما</li>
+                        <li>امکان اتصال تا ۵ دستگاه همزمان</li>
+                        <li>بالاترین سطح امنیت جهانی</li>
+                    </ul>
+                    <div class="price">۴۵۰,۰۰۰ <span>تومان</span></div>
+                    <button class="btn-buy" onclick="openOrderModal('ExpressVPN ۳ ماهه اختصاصی - ۴۵۰,۰۰۰ تومان')">خرید اکانت</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- فوتر -->
+    <footer id="support">
+        <p>تمامی حقوق برای فروشگاه محفوظ است. جهت پشتیبانی و راهنمایی در تلگرام با ما در ارتباط باشید: <a href="https://t.me/Tareqi" target="_blank">@Tareqi</a></p>
+    </footer>
+
+    <!-- پاپ‌آپ پرداخت -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <h3>ثبت سفارش و پرداخت</h3>
+            <div class="modal-item-box" id="modalItemName"></div>
+            
+            <div class="card-info-title">لطفاً مبلغ مورد نظر را به شماره کارت زیر واریز کنید:</div>
+            <div class="card-number-container">
+                <span id="cardNumber">6037-6974-4499-5100</span>
+                <button class="btn-copy" onclick="copyCardNumber()">کپی</button>
+            </div>
+
+            <div class="instruction-text">
+                <strong>مراحل بعدی:</strong><br>
+                ۱. پس از کارت به کارت، از رسید خود اسکرین‌شات بگیرید.<br>
+                ۲. روی دکمه آبی زیر بزنید تا وارد تلگرام شوید.<br>
+                ۳. رسید را همراه با مشخصات (آیدی عددی برای یوسی یا نوع سرویس برای VPN) ارسال کنید.
+            </div>
+
+            <a href="https://t.me/Tareqi" target="_blank" class="btn-telegram">
+                ارسال رسید در تلگرام
+            </a>
+
+            <br>
+            <button class="btn-close" onclick="closeOrderModal()">انصراف و بازگشت</button>
+        </div>
+    </div>
+
+    <script>
+        function openOrderModal(itemName) {
+            document.getElementById('modalItemName').innerText = "آیتم انتخابی: " + itemName;
+            document.getElementById('orderModal').style.display = 'flex';
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+
+        // محاسبه آنلاین قیمت V2Ray
+        function calculateV2rayPrice() {
+            const gigs = document.getElementById('gigabyteInput').value;
+            const pricePerGig = 5000;
+            const totalPrice = gigs * pricePerGig;
+            
+            // فرمت سه رقم سه رقم برای قشنگی قیمت
+            document.getElementById('v2rayPriceDisplay').innerText = totalPrice.toLocaleString('fa-IR');
+        }
+
+        // عملکرد دکمه خرید اختصاصی V2Ray
+        function buyV2ray() {
+            const gigs = document.getElementById('gigabyteInput').value;
+            const pricePerGig = 5000;
+            const totalPrice = gigs * pricePerGig;
+            const details = `کانفیگ V2Ray به حجم ${gigs} گیگابایت - قیمت: ${totalPrice.toLocaleString('fa-IR')} تومان`;
+            openOrderModal(details);
+        }
+
+        function copyCardNumber() {
+            const cardNum = "6037697444995100";
+            navigator.clipboard.writeText(cardNum).then(() => {
+                const copyBtn = document.querySelector('.btn-copy');
+                copyBtn.innerText = 'کپی شد! ✓';
+                copyBtn.style.backgroundColor = 'var(--success-green)';
+                
+                setTimeout(() => {
+                    copyBtn.innerText = 'کپی';
+                    copyBtn.style.backgroundColor = 'var(--dark-gray)';
+                }, 2000);
+            });
+        }
+
+        window.onclick = function(event) {
+            let modal = document.getElementById('orderModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        // اولین محاسبه قیمت لود صفحه برای ویتوری
+        calculateV2rayPrice();
+    </script>
+</body>
+</html>
