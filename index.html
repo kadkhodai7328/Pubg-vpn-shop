@@ -221,7 +221,6 @@
         .card.wireguard .btn-buy { background-color: var(--wireguard-purple); }
         .card.wireguard .btn-buy:hover { background-color: #6d28d9; }
 
-        /* استایل ماشین حساب حجم ویتوری */
         .v2ray-calculator {
             margin-bottom: 15px;
         }
@@ -500,7 +499,6 @@
         <!-- بخش سرویس‌های VPN (اکسپرس و وایرگارد) -->
         <h2 class="section-title" id="vpn-section">سرویس‌های وی‌پی‌ان پرمیوم و گیمینگ</h2>
         <div class="products-grid">
-            <!-- وایرگارد گیمینگ جدید -->
             <div class="card wireguard">
                 <div class="card-header">وایرگارد (WireGuard) گیمینگ</div>
                 <div class="card-body">
@@ -514,7 +512,6 @@
                 </div>
             </div>
 
-            <!-- اکسپرس وی پی ان قبلی -->
             <div class="card vpn">
                 <div class="card-header">ExpressVPN ۱ ماهه (اشتراکی)</div>
                 <div class="card-body">
@@ -548,7 +545,7 @@
         <p>تمامی حقوق برای فروشگاه محفوظ است. جهت پشتیبانی و راهنمایی در تلگرام با ما در ارتباط باشید: <a href="https://t.me/Tareqi" target="_blank">@Tareqi</a></p>
     </footer>
 
-    <!-- پاپ‌آپ پرداخت -->
+    <!-- پاپ‌آپی که با زدن دکمه خرید باز می‌شود -->
     <div class="modal" id="orderModal">
         <div class="modal-content">
             <h3>ثبت سفارش و پرداخت</h3>
@@ -556,7 +553,8 @@
             
             <div class="card-info-title">لطفاً مبلغ مورد نظر را به شماره کارت زیر واریز کنید:</div>
             <div class="card-number-container">
-                <span id="cardNumber">6037-6974-4499-5100</span>
+                <!-- شماره کارت اصلاح شده -->
+                <span id="cardNumber">6037-6975-4499-5100</span>
                 <button class="btn-copy" onclick="copyCardNumber()">کپی</button>
             </div>
 
@@ -586,17 +584,13 @@
             document.getElementById('orderModal').style.display = 'none';
         }
 
-        // محاسبه آنلاین قیمت V2Ray
         function calculateV2rayPrice() {
             const gigs = document.getElementById('gigabyteInput').value;
             const pricePerGig = 5000;
             const totalPrice = gigs * pricePerGig;
-            
-            // فرمت سه رقم سه رقم برای قشنگی قیمت
             document.getElementById('v2rayPriceDisplay').innerText = totalPrice.toLocaleString('fa-IR');
         }
 
-        // عملکرد دکمه خرید اختصاصی V2Ray
         function buyV2ray() {
             const gigs = document.getElementById('gigabyteInput').value;
             const pricePerGig = 5000;
@@ -606,7 +600,8 @@
         }
 
         function copyCardNumber() {
-            const cardNum = "6037697444995100";
+            // شماره کارت خالص اصلاح شده برای سیستم کپی
+            const cardNum = "6037697544995100";
             navigator.clipboard.writeText(cardNum).then(() => {
                 const copyBtn = document.querySelector('.btn-copy');
                 copyBtn.innerText = 'کپی شد! ✓';
@@ -626,7 +621,6 @@
             }
         }
         
-        // اولین محاسبه قیمت لود صفحه برای ویتوری
         calculateV2rayPrice();
     </script>
 </body>
